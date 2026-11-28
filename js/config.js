@@ -9,7 +9,7 @@ window.WEDDING = {
     rank: "Trưởng Nam",
     photo: "ima/web/DSC01940.jpg",
     photoPos: "50% 50%", // vị trí cắt ảnh tròn (ngang dọc)
-    father: "Phêro Nguyễn Văn Luyến",
+    father: "Phêrô Nguyễn Văn Luyến",
     mother: "Matta Phan Thị Nhung",
     address: "Thôn 1 (thôn 6 cũ), xã Ea Hiao, Đắk Lắk",
     map: "https://maps.app.goo.gl/AfTNArYWyav91SLA8",

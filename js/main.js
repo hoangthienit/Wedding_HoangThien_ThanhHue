@@ -312,7 +312,7 @@
     : (C.gallery || []).map((src) => ({ src, thumb: src, w: 2, h: 3 }))
   ).map((p) => ({ ...p, src: encodeURI(p.src), thumb: encodeURI(p.thumb || p.src) }));
   (function album() {
-    const gal = $("#gallery"), more = $("#galleryMore");
+    const gal = $("#gallery"), more = $("#galleryMore"), less = $("#galleryLess");
     if (!photos.length) { $(".gallery-sec").remove(); return; }
     $("#galleryCount").textContent = photos.length + " khoảnh khắc đáng nhớ";
     const colCount = () => (innerWidth >= 900 ? 4 : innerWidth >= 600 ? 3 : 2);
@@ -358,10 +358,16 @@
       const left = photos.length - shown;
       more.hidden = left <= 0;
       more.textContent = `Xem thêm ${Math.min(left, batch())} ảnh  ·  còn ${left}`;
+      less.hidden = shown <= batch();
     }
     shown = Math.min(batch(), photos.length);
     build();
     more.addEventListener("click", () => append(batch(), true));
+    less.addEventListener("click", () => {
+      shown = Math.min(batch(), photos.length);
+      build();
+      $(".gallery-sec").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     let rt;
     addEventListener("resize", () => {
       clearTimeout(rt);
